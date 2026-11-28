@@ -597,6 +597,13 @@ body::after{
           <textarea class="textarea" id="descInput" maxlength="800" placeholder="Descreva o script, funcionalidades, requisitos..."></textarea>
         </div>
 
+        <!-- NOVO CAMPO: CÓDIGO DO SCRIPT -->
+        <div class="field">
+          <label>Código do script (para copiar)</label>
+          <textarea class="textarea" id="codeInput" placeholder="Cole aqui o código que o usuário vai copiar no site... (ex: loadstring(game:HttpGet('...'))())" style="min-height:150px; font-family:monospace; font-size:12.5px; color:#a8b5c4; background:#050505;"></textarea>
+        </div>
+        <!-- FIM DO NOVO CAMPO -->
+
         <div class="field">
           <label>Status</label>
           <div class="maint-box" id="maintBox">
@@ -912,6 +919,8 @@ $('#descInput').addEventListener('input', e => {
 $('#publishBtn').addEventListener('click', async () => {
   const title = $('#titleInput').value.trim();
   const desc = $('#descInput').value.trim();
+  const code = $('#codeInput').value; // PEGA O CÓDIGO AQUI
+  
   if(!title){ toast('Informe um título', false); return; }
   if(!desc){ toast('Informe uma descrição', false); return; }
 
@@ -928,6 +937,7 @@ $('#publishBtn').addEventListener('click', async () => {
     const payload = {
       title,
       description: desc,
+      code: code, // ENVIA O CÓDIGO PARA O FIREBASE
       images: imgs,
       maintenance,
       updatedAt: Date.now()
@@ -960,6 +970,7 @@ function resetForm(){
   maintenance = false;
   $('#titleInput').value = '';
   $('#descInput').value = '';
+  $('#codeInput').value = ''; // LIMPA O CÓDIGO
   $('#titleCount').textContent = '0 / 80';
   $('#descCount').textContent = '0 / 800';
   $('#urlInput').value = '';
@@ -984,6 +995,7 @@ function startEdit(id){
   maintenance = !!p.maintenance;
   $('#titleInput').value = p.title || '';
   $('#descInput').value = p.description || '';
+  $('#codeInput').value = p.code || ''; // CARREGA O CÓDIGO NO CAMPO
   $('#titleCount').textContent = (p.title || '').length + ' / 80';
   $('#descCount').textContent = (p.description || '').length + ' / 800';
   $('#maintSwitch').classList.toggle('on', maintenance);
